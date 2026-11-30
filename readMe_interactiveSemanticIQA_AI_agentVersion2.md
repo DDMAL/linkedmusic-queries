@@ -38,7 +38,25 @@ http://101.201.37.120:8890/sparql
 # to be added soon
 ```
 
-## 针对论文《知识图谱+大模型：中华传统音乐文化知识库关联数据“互操作”平台—智能体与“知识地图”前导性研究——兼论音乐数字人文潜学科群新方向》
+## 针对论文《大模型驱动的中国传统音乐知识图谱：交互智能检索平台与“知识地图”前导性研究》（原名：《知识图谱+大模型：中华传统音乐文化知识库关联数据“互操作”平台—智能体与“知识地图”前导性研究——兼论音乐数字人文潜学科群新方向》）
+### 二、问题“山东省有哪些鼓吹乐乐种？”对应的SPARQL代码：
+```sparql
+# 查询山东省的鼓吹乐乐种
+define input:same-as "yes"
+define input:inference 'urn:owl.ccmusicrules0214'
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX ctm: <https://lib.ccmusic.edu.cn/ontologies/chinese_traditional_music#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+select distinct ?nameOfMusicType ?Place ?labelOfPlace
+from <http://ChineseTraditionalMusicCultureKnowledgeBase>
+where {
+?s a ctm:WindAndDrumMusic;
+     ctm:nameOfMusicTypeOrInstrument ?nameOfMusicType;
+     bf:place ?Place.
+?Place rdfs:label ?labelOfPlace.
+{?Place gn:parentFeature/rdfs:label "山东省".} union {?Place rdfs:label "山东省"}}
+```
 ### 三、 > （二） > 问题：“北省石家庄市及与其相邻2步长（毗邻关系）范围内的其他城市（含下辖县区级行政单位）有什么乐种？这些乐种中，哪些又能关联到中国音乐学院图书馆的特藏资源？“
 ```sparql
 define input:inference 'urn:owl.ccmusicrules0913' # 用于Open Link Virtuoso中激活推理机
